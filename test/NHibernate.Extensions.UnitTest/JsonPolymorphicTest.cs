@@ -1,6 +1,5 @@
 using System.Data;
 using System.Text.Json;
-using Dapper;
 using NHibernate.Linq;
 using NHibernate.Extensions.Npgsql;
 using NHibernate.Extensions.UnitTest.TestDb;
