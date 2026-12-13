@@ -1,5 +1,12 @@
 # Changelogs for NHibernate.Extensions
 
+## 11.0.0
+
+- Target .NET 11.0;
+- Update Microsoft.Data.Sqlite.Core and Microsoft.Extensions.* to 11.0.1;
+- Update Npgsql to 11.0.0;
+- Update Dapper to 2.1.100, Microsoft.NET.Test.Sdk to 18.13.0, NUnit3TestAdapter to 6.4.0;
+
 ## 10.0.6
 
 - Update Microsoft.* packages to 10.0.15;

@@ -2,7 +2,7 @@
 
 Some useful extensions for NHibernate used in my projects.
 
-All packages target `net10.0`.
+All packages target `net11.0`.
 
 | Package | Description |
 | --- | --- |
