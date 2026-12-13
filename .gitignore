@@ -6,3 +6,5 @@ bin
 *.user
 .DS_Store
 nupkgs
+.openidea
+TestResults
