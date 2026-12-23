@@ -29,7 +29,7 @@ public partial class MoniData  {
 
     /// <summary>description, varchar</summary>
     [Property(Name = "Description", Column = "description", Type = "string", NotNull = false, Length = 64)]
-    public virtual string Description { get; set; }
+    public virtual string Description { get; set; } = null!;
 
     public override int GetHashCode() {
         unchecked {
@@ -41,7 +41,7 @@ public partial class MoniData  {
         }
     }
 
-    public override bool Equals(object obj) {
+    public override bool Equals(object? obj) {
         if (ReferenceEquals(null, obj)) {
             return false;
         }
@@ -51,10 +51,10 @@ public partial class MoniData  {
         if (obj.GetType() != this.GetType()) {
             return false;
         }
-        return Equals((MoniData)obj);
+        return Equals(obj as MoniData);
     }
 
-    public virtual bool Equals(MoniData other) {
+    protected virtual bool Equals(MoniData? other) {
         if (other == null){
             return false;
         }

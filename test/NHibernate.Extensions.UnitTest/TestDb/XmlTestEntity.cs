@@ -12,6 +12,6 @@ public class XmlTestEntity {
     public virtual long Id { get; set; }
 
     [Property(Name = "Statement", Column = "statement", Type = "xml", Length = 32)]
-    public virtual XmlDocument Statement { get; set; }
+    public virtual XmlDocument Statement { get; set; } = null!;
 
 }

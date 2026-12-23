@@ -11,10 +11,10 @@ public class Book {
     public virtual long Id { get; set; }
 
     [Property(Column = "title", Type = "string")]
-    public virtual string Title { get; set; }
+    public virtual string Title { get; set; } = null!;
 
     [ManyToOne(Column = "author_id", Fetch = MFetchMode.Join)]
-    public virtual Author Author { get; set; }
+    public virtual Author Author { get; set; } = null!;
 
     [Property(Column = "published_in", Type = "int")]
     public virtual int PublishedIn { get; set; }

@@ -10,13 +10,12 @@ public class VersionTable {
     public virtual long Id { get; set; }
 
     [Property(Column = "name", Type = "string", Length = 32)]
-    public virtual string Name { get; set; }
+    public virtual string Name { get; set; } = null!;
 
     [Property(Column = "description", Type = "string", Length = 32)]
-    public virtual string Description { get; set; }
+    public virtual string Description { get; set; } = null!;
 
     [Version(Column = "version", Type = "int")]
     public virtual int Version { get; set; }
 
 }
-

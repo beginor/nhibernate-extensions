@@ -48,14 +48,17 @@ public class QueryTest : BaseTest {
         using var session = TestDbSessionFactory.OpenSession();
         using var tx = session.BeginTransaction();
         try {
-            var author = new Author();
-            author.FirstName = "beginor";
-            author.LastName = "zhang";
+            var author = new Author {
+                FirstName = "beginor",
+                LastName = "zhang"
+            };
             session.Save(author);
-            var book = new Book();
-            book.Title = "learning nhibernate";
-            book.Author = author;
-            book.PublishedIn = DateTime.Today.Year;
+            var book = new Book {
+                Title = "learning nhibernate",
+                Author = author,
+                PublishedIn = DateTime.Today.Year,
+                Language = 1
+            };
             session.Save(book);
             session.Flush();
 

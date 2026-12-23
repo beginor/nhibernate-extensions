@@ -5,8 +5,8 @@ namespace NHibernate.Extensions.UnitTest.Sqlite;
 
 public class Book {
     public virtual int BookId { get; set; }
-    public virtual string Title { get; set; }
-    public virtual Author Author { get; set; }
+    public virtual string Title { get; set; } = null!;
+    public virtual Author Author { get; set; } = null!;
 }
 
 public class BookMappingSqlite : ClassMapping<Book> {
@@ -21,11 +21,13 @@ public class BookMappingSqlite : ClassMapping<Book> {
         Property(p => p.Title, map => {
             map.Column("title");
             map.Type(NHibernateUtil.String);
+            map.NotNullable(true);
         });
         ManyToOne(p => p.Author, map => {
             map.Column("author_id");
             map.Fetch(FetchKind.Join);
             map.ForeignKey("fk_books_author_id");
+            map.NotFound(NotFoundMode.Exception);
         });
     }
 

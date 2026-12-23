@@ -10,10 +10,10 @@ public class Actor {
     public virtual long ActorId { get; set; }
 
     [Property(Column = "first_name", Type="string", Length = 45)]
-    public virtual string FirstName { get; set; }
+    public virtual string FirstName { get; set; } = null!;
 
     [Property(Column = "last_name", Type="string", Length = 45)]
-    public virtual string LastName { get; set; }
+    public virtual string LastName { get; set; } = null!;
 
     [Property(Column = "last_update", Type = "datetime")]
     public virtual DateTime? LastUpdate { get; set; }

@@ -32,7 +32,7 @@ public class JsonPolymorphicTest : BaseTest {
         // var jsonDoc = JsonDocument.Parse(json);
         var render = JsonSerializer.Deserialize<RasterRender>(json);
         Assert.That(render, Is.Not.Null);
-        Console.WriteLine($"render type: {render.GetType()}");
+        Console.WriteLine($"render type: {render!.GetType()}");
     }
 
     [Test]

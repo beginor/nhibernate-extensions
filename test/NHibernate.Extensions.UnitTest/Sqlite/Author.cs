@@ -5,7 +5,7 @@ namespace NHibernate.Extensions.UnitTest.Sqlite;
 
 public class Author {
     public virtual int AuthorId { get; set; }
-    public virtual string Name { get; set; }
+    public virtual string Name { get; set; } = null!;
     public virtual ICollection<Book> Books { get; set; } = new List<Book>();
 }
 

@@ -44,7 +44,7 @@ public class NpgTimeTests : BaseTest {
         using var session = OpenTestDbSession();
         using var conn = session.Connection as NpgsqlConnection;
         // conn.Open();
-        var cmd = conn.CreateCommand();
+        var cmd = conn!.CreateCommand();
         cmd.CommandText = "insert into public.npg_times(local_time, utc_time) values(:p0, :p1) returning id;";
         var p0 = cmd.CreateParameter();
         p0.ParameterName = ":p0";

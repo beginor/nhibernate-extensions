@@ -10,10 +10,10 @@ public class Author {
     public virtual long AuthorId { get; set; }
 
     [Property(Column = "first_name", Type = "string")]
-    public virtual string FirstName { get; set; }
+    public virtual string FirstName { get; set; } = null!;
 
     [Property(Column = "last_name", Type = "string")]
-    public virtual string LastName { get; set; }
+    public virtual string LastName { get; set; } = null!;
 
     [Bag(Table = "books", Inverse = true)]
     [Key(Column = "author_id")]

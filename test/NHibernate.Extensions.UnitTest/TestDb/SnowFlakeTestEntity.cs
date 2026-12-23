@@ -10,6 +10,6 @@ public class SnowFlakeTestEntity {
     public virtual long Id { get; set; }
 
     [Property(Column = "name", Type = "string", Length = 32)]
-    public virtual string Name { get; set; }
+    public virtual string Name { get; set; } = null!;
 
 }

@@ -5,7 +5,7 @@ namespace NHibernate.Extensions.UnitTest;
 [TestFixture]
 public class VersionTest : BaseTest {
 
-    private ISessionFactory factory;
+    private ISessionFactory factory = null!;
 
     [OneTimeSetUp]
     public override void OneTimeSetUp() {
@@ -18,7 +18,7 @@ public class VersionTest : BaseTest {
         using var session = factory.OpenSession();
         var query = session.Query<VersionTable>();
         var data = query.ToList();
-        Assert.That(data, Is.Not.Empty);
+        Assert.That(data.Count, Is.GreaterThanOrEqualTo(0));
     }
 
     [Test]

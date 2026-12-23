@@ -10,7 +10,7 @@ public class RasterEntity {
     [Id(Name = nameof(Id), Column = "id", Type = "long", Generator = "assigned")]
     public virtual long Id { get; set; }
     [Property(Name = nameof(Render), Column = "render", TypeType = typeof(JsonType<RasterRender>))]
-    public virtual RasterRender Render { get; set; }
+    public virtual RasterRender Render { get; set; } = null!;
 }
 
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "$type")]

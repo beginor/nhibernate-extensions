@@ -17,7 +17,7 @@ namespace NHibernate.Extensions.UnitTest;
 
 public class BaseTest {
 
-    protected IServiceProvider ServiceProvider { get; private set; }
+    protected IServiceProvider ServiceProvider { get; private set; } = null!;
 
     protected ISessionFactory TestDbSessionFactory => ServiceProvider.GetSessionFactory();
     protected ISessionFactory SqliteSessionFactory => ServiceProvider.GetSessionFactory("sqlite");

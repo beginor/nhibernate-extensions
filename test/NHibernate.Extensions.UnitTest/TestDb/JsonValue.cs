@@ -12,18 +12,18 @@ public class JsonValue {
     public virtual long Id { get; set; }
 
     [Property(Column = "value", TypeType = typeof(JsonbType<ConnectionString>))]
-    public virtual ConnectionString Value { get; set; }
+    public virtual ConnectionString Value { get; set; } = null!;
 }
 
 public class ConnectionString {
     [JsonPropertyName("server")]
-    public string Server { get; set; }
+    public string Server { get; set; } = null!;
     [JsonPropertyName("port")]
     public int Port { get; set; }
     [JsonPropertyName("database")]
-    public string Database { get; set; }
+    public string Database { get; set; } = null!;
     [JsonPropertyName("username")]
-    public string Username { get; set; }
+    public string Username { get; set; } = null!;
     [JsonPropertyName("password")]
-    public string Password { get; set; }
+    public string Password { get; set; } = null!;
 }

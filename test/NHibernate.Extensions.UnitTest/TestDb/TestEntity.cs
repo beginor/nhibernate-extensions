@@ -11,10 +11,10 @@ public class TestEntity {
     public virtual long Id { get; set; }
 
     [Property(Column = "name", Type = "string", Length = 32)]
-    public virtual string Name { get; set; }
+    public virtual string Name { get; set; } = null!;
 
     [Property(Column = "tags", Type = "string[]")]
-    public virtual string[] Tags { get; set; }
+    public virtual string[] Tags { get; set; } = null!;
 
     [Property(Column = "json_field", Type = "json")]
     public virtual JsonElement JsonField { get; set; }
@@ -26,21 +26,21 @@ public class TestEntity {
     public virtual DateTime? UpdateTime { get; set; }
 
     [Property(Column = "int16_arr", Type = "short[]")]
-    public virtual short[] Int16Arr { get; set; }
+    public virtual short[] Int16Arr { get; set; } = null!;
 
     [Property(Column = "int32_arr", Type = "int[]")]
-    public virtual int[] Int32Arr { get; set; }
+    public virtual int[] Int32Arr { get; set; } = null!;
 
     [Property(Column = "int64_arr", Type = "long[]")]
-    public virtual long[] Int64Arr { get; set; }
+    public virtual long[] Int64Arr { get; set; } = null!;
 
     [Property(Column = "real_arr", Type = "float[]")]
-    public virtual float[] FloatArr { get; set; }
+    public virtual float[] FloatArr { get; set; } = null!;
 
     [Property(Column = "double_arr", Type = "double[]")]
-    public virtual double[] DoubleArr { get; set; }
+    public virtual double[] DoubleArr { get; set; } = null!;
 
     [Property(Column = "bool_arr", Type = "bool[]")]
-    public virtual bool[] BooleanArr { get; set; }
+    public virtual bool[] BooleanArr { get; set; } = null!;
 
 }

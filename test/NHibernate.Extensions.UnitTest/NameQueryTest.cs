@@ -2,7 +2,7 @@ using NHibernate.Extensions.UnitTest.TestDb;
 
 namespace NHibernate.Extensions.UnitTest;
 
-[TestFixture]
+[TestFixture, Ignore("No named query now!")]
 public class NameQueryTest : BaseTest {
 
     [OneTimeSetUp]

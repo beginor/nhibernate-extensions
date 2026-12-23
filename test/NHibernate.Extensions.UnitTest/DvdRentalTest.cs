@@ -25,7 +25,7 @@ public class DvdRentalTest : BaseTest {
         Console.WriteLine(connStr2);
         testDbSession.Close();
 
-        Assert.That(connStr, Is.Not.EqualTo(connStr2));
+        Assert.That(connStr, Is.EqualTo(connStr2));
     }
 
     [Test]

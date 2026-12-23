@@ -15,7 +15,8 @@ public static class VectorHelper {
             }
         );
         var result = await res.Content.ReadFromJsonAsync<EmbeddingResult>();
-        return result.Data[0].Embedding;
+        Assert.That(result, Is.Not.Null);
+        return result!.Data[0].Embedding;
     }
 
     public static async Task<float[][]> EmbeddingAsync(string[] input, string model = "qwen3-embedding-0.6b") {
@@ -28,7 +29,8 @@ public static class VectorHelper {
             }
         );
         var result = await res.Content.ReadFromJsonAsync<EmbeddingResult>();
-        return result.Data.OrderBy(item => item.Index).Select(x => x.Embedding).ToArray();
+        Assert.That(result, Is.Not.Null);
+        return result!.Data.OrderBy(item => item.Index).Select(x => x.Embedding).ToArray();
     }
 
 }
@@ -36,23 +38,23 @@ public static class VectorHelper {
 
 public class EmpeddingRequest {
     [JsonPropertyName("model")]
-    public string Model { get; set; }
+    public string Model { get; set; } = null!;
     [JsonPropertyName("input")]
-    public string[] Input { get; set; }
+    public string[] Input { get; set; } = null!;
 }
 
 public class EmbeddingResult {
     [JsonPropertyName("model")]
-    public string Model { get; set; }
+    public string Model { get; set; } = null!;
     [JsonPropertyName("data")]
-    public EmbeddingResultItem[] Data { get; set; }
+    public EmbeddingResultItem[] Data { get; set; } = null!;
 }
 
 public class EmbeddingResultItem {
     [JsonPropertyName("embedding")]
-    public float[] Embedding { get; set; }
+    public float[] Embedding { get; set; } = null!;
     [JsonPropertyName("index")]
     public int Index { get; set; }
     [JsonPropertyName("object")]
-    public string Object { get; set; }
+    public string Object { get; set; } = null!;
 }
